@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahashivratri Ki Shubhkamnayein</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Yatra+One&family=Hind:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --saffron: #FF9933; --gold: #D4AF37; --light-cream: #FFFDF5; --deep-red: #B22222; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: var(--light-cream); 
+            font-family: 'Hind', sans-serif; 
+            height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* Festive Background with Bells */
+        .bg-pattern {
+            position: fixed; width: 100%; height: 100%; z-index: -1;
+            background-image: radial-gradient(var(--saffron) 1px, transparent 1px);
+            background-size: 30px 30px; opacity: 0.1;
+        }
+
+        .container { 
+            width: 90%; max-width: 450px; text-align: center; 
+            padding: 30px; background: white; border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 153, 51, 0.2);
+            border: 3px solid var(--saffron); position: relative;
+        }
+
+        .screen { display: none; flex-direction: column; align-items: center; animation: slideUp 0.8s ease; }
+        .active { display: flex; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Yatra One', cursive; color: var(--deep-red); font-size: 2.2rem; margin-bottom: 10px; }
+        .sub-text { color: var(--saffron); font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; }
+
+        .btn {
+            margin-top: 25px; padding: 15px 40px; font-size: 1.2rem; 
+            background: var(--saffron); color: white; border: none; 
+            border-radius: 50px; cursor: pointer; font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.4);
+            transition: 0.3s; font-family: 'Yatra One', cursive;
+        }
+        .btn:hover { transform: scale(1.05); background: var(--deep-red); }
+
+        /* Wishing Note Style */
+        .note-card {
+            background: #fff8e1; padding: 20px; border-radius: 15px;
+            border-left: 5px solid var(--saffron); font-family: 'Pacifico', cursive;
+            font-size: 1.3rem; color: #555; margin: 15px 0;
+        }
+
+        /* Flower Fall Effect */
+        .flower { position: absolute; pointer-events: none; animation: fall 5s linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <audio id="omMusic" loop><source src="om.mp3" type="audio/mpeg"></audio>
+
+    <div class="container">
+        <div id="p1" class="screen active">
+            <img src="https://img.icons8.com/color/96/om.png" alt="Om Symbol">
+            <h1>Mahashivratri</h1>
+            <p class="sub-text">🔱 Har Har Mahadev 🔱</p>
+            <p>Shiv ki bhakti mein kho jaane ke liye taiyaar ho?</p>
+            <button class="btn" onclick="startWishing()">Blessings Lein ✨</button>
+        </div>
+
+        <div id="p2" class="screen">
+            <h1>Aapke Liye...</h1>
+            <div class="note-card">
+                "Mahadev aapke jeevan ke saare dukh har lein, aur aapko wo sab mile jo aapka dil chahta hai."
+            </div>
+            <p style="font-size: 1.1rem; color: #666;">Shivratri ki dheron shubhkamnayein!</p>
+            <button class="btn" onclick="showNext(3)">Shiv Mantra 🕉️</button>
+        </div>
+
+        <div id="p3" class="screen">
+            <h1>Shanti Mantra</h1>
+            <div id="mantra-text" style="font-size: 1.5rem; color: var(--deep-red); margin: 20px 0; font-weight: bold;"></div>
+            <p>Ise sunne se mann ko shanti milti hai.</p>
+            <button class="btn" onclick="showNext(4)">Final Gift 🎁</button>
+        </div>
+
+        <div id="p4" class="screen">
+            <h1 style="font-size: 3rem;">🙏</h1>
+            <h1>Shubh Shivratri</h1>
+            <p>Aapka har din Mahadev ki kripa se bhara ho.</p>
+            <div style="margin-top: 20px; font-size: 1.5rem; color: var(--saffron);">🔱 🕉️ 🔱</div>
+            <button class="btn" onclick="location.reload()">Wapas Dekho</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('omMusic');
+
+        function startWishing() {
+            // First button se gaana play
+            audio.play().catch(e => console.log("Music play error: ", e));
+            showNext(2);
+            createFlowers();
+        }
+
+        function showNext(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('p'+n).classList.add('active');
+            if(n === 3) typeMantra();
+        }
+
+        function typeMantra() {
+            const txt = "ॐ नमः शिवाय";
+            const box = document.getElementById('mantra-text');
+            box.innerHTML = "";
+            let i = 0;
+            function typing() {
+                if(i < txt.length) {
+                    box.innerHTML += txt.charAt(i);
+                    i++; setTimeout(typing, 200);
+                }
+            }
+            typing();
+        }
+
+        function createFlowers() {
+            const symbols = ['🌸', '🌼', '✨', '🔱'];
+            for(let i=0; i<20; i++) {
+                setTimeout(() => {
+                    const f = document.createElement('div');
+                    f.className = 'flower';
+                    f.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                    f.style.left = Math.random() * 100 + 'vw';
+                    f.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    document.body.appendChild(f);
+                    setTimeout(() => f.remove(), 5000);
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
